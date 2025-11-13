@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Word Finder Game</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #58cc02, #89e219);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      font-size: 36px;
+      text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .game-box {
+      background: #fff;
+      color: #333;
+      border-radius: 15px;
+      padding: 30px;
+      width: 90%;
+      max-width: 600px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    #word {
+      font-size: 32px;
+      font-weight: bold;
+      color: #58cc02;
+      margin-bottom: 15px;
+    }
+
+    input {
+      padding: 12px;
+      width: 80%;
+      border-radius: 10px;
+      border: 2px solid #58cc02;
+      font-size: 16px;
+      text-align: center;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input:focus {
+      border-color: #4aae00;
+      box-shadow: 0 0 8px #89e219;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 12px 25px;
+      background: #58cc02;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #4aae00;
+      transform: scale(1.05);
+    }
+
+    .score {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    footer {
+      margin-top: 30px;
+      font-size: 13px;
+      color: #e8f8d8;
+    }
+  </style>
+</head>
+<body>
+  <h1>🧠 English Word Finder</h1>
+  <div class="game-box">
+    <div id="word">Loading...</div>
+    <input type="text" id="answer" placeholder="Type your guess here" />
+    <br />
+    <button onclick="checkWord()">Check</button>
+    <div class="score">Score: <span id="score">0</span> / 100</div>
+  </div>
+  <footer>© 2025 WordFinder | Learn English the fun way 🌍</footer>
+
+  <script>
+    const words = [
+      "apple","banana","orange","grape","watermelon","pear","peach","strawberry","cherry","pineapple",
+      "dog","cat","bird","fish","lion","tiger","bear","elephant","rabbit","horse",
+      "sun","moon","star","sky","cloud","rain","snow","wind","storm","lightning",
+      "car","bus","train","plane","ship","bike","truck","boat","subway","motorcycle",
+      "book","pen","pencil","paper","desk","chair","computer","phone","bag","clock",
+      "red","blue","green","yellow","black","white","pink","purple","gray","brown",
+      "happy","sad","angry","tired","scared","excited","bored","hungry","thirsty","cold",
+      "run","walk","jump","sit","stand","sleep","eat","drink","read","write",
+      "house","door","window","floor","roof","kitchen","bathroom","bedroom","garden","garage"
+    ];
+
+    let score = 0;
+    let currentWord = "";
+
+    function shuffle(word) {
+      return word.split("").sort(() => Math.random() - 0.5).join("");
+    }
+
+    function newWord() {
+      const randomIndex = Math.floor(Math.random() * words.length);
+      currentWord = words[randomIndex];
+      document.getElementById("word").innerText = shuffle(currentWord);
+      document.getElementById("answer").value = "";
+    }
+
+    function checkWord() {
+      const answer = document.getElementById("answer").value.trim().toLowerCase();
+      if (answer === currentWord) {
+        score++;
+        document.getElementById("score").innerText = score;
+        if (score === 100) {
+          alert("🎉 You found all 100 words! Great job!");
+        } else {
+          alert("✅ Correct! Next word...");
+          newWord();
+        }
+      } else {
+        alert("❌ Wrong! Try again!");
+      }
+    }
+
+    newWord();
+  </script>
+</body>
+</html>
+
+
